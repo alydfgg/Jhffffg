@@ -1,3 +1,4 @@
+
 name: Build APK
 on: [push, workflow_dispatch]
 jobs:
@@ -8,7 +9,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '11'
+          java-version: '17'
       - name: Unzip
         run: unzip -q PatternStudio.zip -d app_src
       - name: Build
@@ -19,4 +20,3 @@ jobs:
         with:
           name: apk
           path: app_src/**/*.apk
-          
